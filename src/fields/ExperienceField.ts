@@ -1,8 +1,8 @@
 import type { Field } from 'payload'
 
-export const LinkField: Field = {
+export const ExperienceField: Field = {
   name: 'experience',
-  type: 'array',
+  type: 'group',
   fields: [
     {
       name: 'title',

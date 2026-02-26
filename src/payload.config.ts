@@ -16,7 +16,7 @@ import { Footer } from './globals/Footer'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-export default buildConfig({
+const payloadConfig = buildConfig({
   admin: {
     user: Users.slug,
     importMap: {
@@ -39,3 +39,5 @@ export default buildConfig({
   sharp,
   plugins: [],
 })
+
+export default payloadConfig

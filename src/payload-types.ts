@@ -376,8 +376,8 @@ export interface Header {
   name: string;
   links?:
     | {
-        label?: string | null;
-        url?: string | null;
+        label: string;
+        url: string;
         id?: string | null;
       }[]
     | null;
@@ -436,7 +436,7 @@ export interface LandingPage {
     links?:
       | {
           link: {
-            label: string;
+            label?: string | null;
             url: string;
             variant?: ('button' | 'underline') | null;
             icon?: (number | null) | Media;
@@ -456,7 +456,7 @@ export interface LandingPage {
     heading: string;
     paragraph?: string | null;
     link: {
-      label: string;
+      label?: string | null;
       url: string;
       variant?: ('button' | 'underline') | null;
       icon?: (number | null) | Media;
@@ -478,7 +478,7 @@ export interface AboutPage {
     links?:
       | {
           link: {
-            label: string;
+            label?: string | null;
             url: string;
             variant?: ('button' | 'underline') | null;
             icon?: (number | null) | Media;
@@ -490,7 +490,7 @@ export interface AboutPage {
   skills: {
     heading: string;
     paragraph?: string | null;
-    links?:
+    skills?:
       | {
           label: string;
           url?: string | null;
@@ -500,11 +500,16 @@ export interface AboutPage {
   };
   experience: {
     heading: string;
-    paragraph?: string | null;
-    links?:
+    experiences?:
       | {
-          label: string;
-          url?: string | null;
+          experience: {
+            title: string;
+            company?: string | null;
+            description?: string | null;
+            start: string;
+            ongoing?: boolean | null;
+            end?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
@@ -638,7 +643,7 @@ export interface AboutPageSelect<T extends boolean = true> {
     | {
         heading?: T;
         paragraph?: T;
-        links?:
+        skills?:
           | T
           | {
               label?: T;
@@ -650,12 +655,19 @@ export interface AboutPageSelect<T extends boolean = true> {
     | T
     | {
         heading?: T;
-        paragraph?: T;
-        links?:
+        experiences?:
           | T
           | {
-              label?: T;
-              url?: T;
+              experience?:
+                | T
+                | {
+                    title?: T;
+                    company?: T;
+                    description?: T;
+                    start?: T;
+                    ongoing?: T;
+                    end?: T;
+                  };
               id?: T;
             };
       };

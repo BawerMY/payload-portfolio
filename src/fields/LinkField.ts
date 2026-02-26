@@ -6,7 +6,6 @@ export const LinkField: Field = {
     {
       name: 'label',
       type: 'text',
-      required: true,
     },
     {
       name: 'url',

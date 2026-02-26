@@ -1,3 +1,4 @@
+import { ExperienceField } from '@/fields/ExperienceField'
 import { LinkField } from '@/fields/LinkField'
 import { GlobalConfig } from 'payload'
 
@@ -25,7 +26,7 @@ export const AboutPage: GlobalConfig = {
         { name: 'heading', type: 'text', required: true },
         { name: 'paragraph', type: 'text' },
         {
-          name: 'links',
+          name: 'skills',
           type: 'array',
           fields: [
             { name: 'label', type: 'text', required: true },
@@ -39,14 +40,10 @@ export const AboutPage: GlobalConfig = {
       type: 'group',
       fields: [
         { name: 'heading', type: 'text', required: true },
-        { name: 'paragraph', type: 'text' },
         {
-          name: 'links',
+          name: 'experiences',
           type: 'array',
-          fields: [
-            { name: 'label', type: 'text', required: true },
-            { name: 'url', type: 'text' },
-          ],
+          fields: [ExperienceField],
         },
       ],
     },
