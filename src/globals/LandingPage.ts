@@ -1,4 +1,4 @@
-import { Link } from '@/fields/Link'
+import { LinkField } from '@/fields/LinkField'
 import { GlobalConfig } from 'payload'
 
 export const LandingPage: GlobalConfig = {
@@ -8,10 +8,9 @@ export const LandingPage: GlobalConfig = {
       name: 'hero',
       type: 'group',
       fields: [
-        { name: 'name', type: 'text', required: true },
         { name: 'heading', type: 'text', required: true },
         { name: 'paragraph', type: 'text' },
-        { name: 'links', type: 'array', fields: [Link] },
+        { name: 'links', type: 'array', fields: [LinkField] },
         { name: 'image', type: 'upload', relationTo: 'media' },
       ],
     },
@@ -31,7 +30,7 @@ export const LandingPage: GlobalConfig = {
         { name: 'label', type: 'text', required: true },
         { name: 'heading', type: 'text', required: true },
         { name: 'paragraph', type: 'text' },
-        Link,
+        LinkField,
       ],
     },
   ],

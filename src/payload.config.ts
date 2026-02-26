@@ -10,6 +10,8 @@ import { Media } from './collections/Media'
 import { Projects } from './collections/Projects'
 import { Header } from './globals/Header'
 import { LandingPage } from './globals/LandingPage'
+import { AboutPage } from './globals/AboutPage'
+import { Footer } from './globals/Footer'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -21,7 +23,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  globals: [Header, LandingPage],
+  globals: [Header, Footer, LandingPage, AboutPage],
   collections: [Users, Media, Projects],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -33,6 +35,7 @@ export default buildConfig({
       url: process.env.DATABASE_URL || '',
     },
   }),
+
   sharp,
   plugins: [],
 })

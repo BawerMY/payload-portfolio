@@ -1,6 +1,5 @@
 import type { Field } from 'payload'
-
-export const Link: Field = {
+export const LinkField: Field = {
   name: 'link',
   type: 'group',
   fields: [
@@ -15,11 +14,6 @@ export const Link: Field = {
       required: true,
     },
     {
-      name: 'openNewTab',
-      type: 'checkbox',
-      defaultValue: false,
-    },
-    {
       name: 'variant',
       type: 'select',
       options: ['button', 'underline'],
@@ -31,4 +25,6 @@ export const Link: Field = {
       relationTo: 'media',
     },
   ],
+  // @TODO: validate that there is icon or label or both
+  // @TODO: validate that the variant is not underline while having only icon
 }

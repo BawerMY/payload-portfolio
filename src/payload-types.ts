@@ -91,11 +91,15 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     header: Header;
+    footer: Footer;
     'landing-page': LandingPage;
+    'about-page': AboutPage;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
     'landing-page': LandingPageSelect<false> | LandingPageSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
   };
   locale: null;
   user: User;
@@ -382,12 +386,51 @@ export interface Header {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  label: string;
+  paragraph?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  socials?:
+    | {
+        icon: number | Media;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  'contact-form': {
+    'name-label': string;
+    'email-label': string;
+    'subject-label': string;
+    'message-label': string;
+    'submit-label': string;
+  };
+  'legal-footer-notice'?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "landing-page".
  */
 export interface LandingPage {
   id: number;
   hero: {
-    name: string;
     heading: string;
     paragraph?: string | null;
     links?:
@@ -395,7 +438,6 @@ export interface LandingPage {
           link: {
             label: string;
             url: string;
-            openNewTab?: boolean | null;
             variant?: ('button' | 'underline') | null;
             icon?: (number | null) | Media;
           };
@@ -416,10 +458,56 @@ export interface LandingPage {
     link: {
       label: string;
       url: string;
-      openNewTab?: boolean | null;
       variant?: ('button' | 'underline') | null;
       icon?: (number | null) | Media;
     };
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: number;
+  'about-me': {
+    label: string;
+    heading: string;
+    paragraph?: string | null;
+    links?:
+      | {
+          link: {
+            label: string;
+            url: string;
+            variant?: ('button' | 'underline') | null;
+            icon?: (number | null) | Media;
+          };
+          id?: string | null;
+        }[]
+      | null;
+  };
+  skills: {
+    heading: string;
+    paragraph?: string | null;
+    links?:
+      | {
+          label: string;
+          url?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  experience: {
+    heading: string;
+    paragraph?: string | null;
+    links?:
+      | {
+          label: string;
+          url?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -443,13 +531,40 @@ export interface HeaderSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  label?: T;
+  paragraph?: T;
+  socials?:
+    | T
+    | {
+        icon?: T;
+        url?: T;
+        id?: T;
+      };
+  'contact-form'?:
+    | T
+    | {
+        'name-label'?: T;
+        'email-label'?: T;
+        'subject-label'?: T;
+        'message-label'?: T;
+        'submit-label'?: T;
+      };
+  'legal-footer-notice'?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "landing-page_select".
  */
 export interface LandingPageSelect<T extends boolean = true> {
   hero?:
     | T
     | {
-        name?: T;
         heading?: T;
         paragraph?: T;
         links?:
@@ -460,7 +575,6 @@ export interface LandingPageSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     url?: T;
-                    openNewTab?: T;
                     variant?: T;
                     icon?: T;
                   };
@@ -486,9 +600,63 @@ export interface LandingPageSelect<T extends boolean = true> {
           | {
               label?: T;
               url?: T;
-              openNewTab?: T;
               variant?: T;
               icon?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  'about-me'?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+        paragraph?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    variant?: T;
+                    icon?: T;
+                  };
+              id?: T;
+            };
+      };
+  skills?:
+    | T
+    | {
+        heading?: T;
+        paragraph?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  experience?:
+    | T
+    | {
+        heading?: T;
+        paragraph?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
             };
       };
   updatedAt?: T;
